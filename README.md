@@ -20,12 +20,6 @@ Given a structured dataset (such as a College FAQ CSV or product/course JSON), u
 - Answer strictly from those retrieved records without using outside LLM knowledge.
 - Refuse unsupported or out-of-dataset questions using a deterministic fallback response:
 
-```text
-I could not find this information in the provided dataset.
-```
-
----
-
 ## 3. Project Objectives
 
 - Load, inspect, clean, and deduplicate CSV and JSON datasets while preserving traceable `source_id` references.
@@ -212,48 +206,48 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The Streamlit UI will open in your browser at `http://localhost:8501`.
+The Streamlit UI will open in your browser at https://simplyfi-softtech-assignment-k7ivhwtuc8w3kks5atr6bg.streamlit.app/.
 
 ### Deploying to Streamlit Community Cloud
 
 The repository is pre-configured for **Streamlit Community Cloud** ([share.streamlit.io](https://share.streamlit.io)):
 1. Push your repository to GitHub (ensure `.env` is **not** committed; it is already in `.gitignore`).
 2. In Streamlit Community Cloud, click **New app** and select:
-   - **Repository:** `<your-username>/rag-dataset-chatbot`
+   - **Repository:** https://github.com/Rushibhosale18/Simplyfi-Softtech-Assignment
    - **Branch:** `main`
    - **Main file path:** `app.py`
    - **Advanced settings → Python version:** `3.11`
 3. Open **App settings → Secrets** and add:
-   ```toml
+   toml
    GROQ_API_KEY = "gsk_your_actual_api_key_here"
    GROQ_MODEL = "openai/gpt-oss-120b"
-   ```
-   `app.py` automatically merges `st.secrets` when `.env` is absent and handles ephemeral/read-only filesystems gracefully if `vector_store/` cannot be written.
+   
+   app.py automatically merges st.secrets when .env is absent and handles ephemeral/read-only filesystems gracefully if vector_store/` cannot be written.
 
 ### UI Screenshots
 
 Genuine screenshots captured from the live running app:
-- `screenshots/04_desktop_grounded_answer_and_sources_1440px.png` — Live grounded Groq answer (`openai/gpt-oss-120b`) with green `System Online • Grounded RAG` status and expanded `View Sources` citations.
-- `screenshots/03_desktop_home_welcome_1440px.png` — Desktop dashboard (`1440x900`) showing dark navy `DataMind AI` sidebar, 4 KPI cards, and welcome state.
-- `screenshots/02_desktop_fallback_and_sources_1440px.png` — Desktop chat (`1440x900`) showing exact fallback response and expanded `View Sources` diagnostics.
-- `screenshots/01_mobile_sidebar_and_chat_390px.png` — Mobile (`390x844`) showing accessible dark navy sidebar drawer and responsive chat layout.
+- screenshots/04_desktop_grounded_answer_and_sources_1440px.png — Live grounded Groq answer (openai/gpt-oss-120b) with green System Online • Grounded RAG status and expanded View Sources` citations.
+- screenshots/03_desktop_home_welcome_1440px.png` — Desktop dashboard (`1440x900`) showing dark navy `DataMind AI` sidebar, 4 KPI cards, and welcome state.
+- screenshots/02_desktop_fallback_and_sources_1440px.png` — Desktop chat (`1440x900`) showing exact fallback response and expanded `View Sources` diagnostics.
+- screenshots/01_mobile_sidebar_and_chat_390px.png` — Mobile (`390x844`) showing accessible dark navy sidebar drawer and responsive chat layout.
 
 ---
 
 ## 13. Sample Questions
 
 **Supported / Direct Questions (from `data/college_faq.csv`):**
-1. `What is the admission process for undergraduate engineering programs?`
-2. `What is the annual tuition fee for the B.Tech program?`
-3. `What is the minimum attendance requirement to appear in semester exams?`
+1. What is the admission process for undergraduate engineering programs?`
+2. What is the annual tuition fee for the B.Tech program?`
+3. What is the minimum attendance requirement to appear in semester exams?`
 
 **Paraphrased Questions:**
-1. `How much yearly fees do B.Tech students need to pay?`
-2. `What percentage of classes must I attend before finals?`
+1. How much yearly fees do B.Tech students need to pay?`
+2. What percentage of classes must I attend before finals?`
 
 **Out-of-Dataset / Unsupported Questions:**
-1. `Who won the FIFA World Cup in 2022?`
-2. `Does the college offer an online MBA in Marine Biology?`
+1. Who won the FIFA World Cup in 2022?`
+2. Does the college offer an online MBA in Marine Biology?`
 
 ---
 
@@ -261,9 +255,7 @@ Genuine screenshots captured from the live running app:
 
 - **Supported question**: Concise factual answer strictly matching the retrieved FAQ record(s), accompanied by a `Retrieved Sources` panel showing `Source ID`, original question, original answer, and cosine similarity score.
 - **Unsupported / out-of-dataset question**:
-  ```text
-  I could not find this information in the provided dataset.
-  ```
+  
   with no fabricated citations.
 
 ---
@@ -272,10 +264,10 @@ Genuine screenshots captured from the live running app:
 
 Run automated unit and integration tests using `pytest`:
 
-```powershell
+powershell
 .\venv\Scripts\Activate.ps1
 pytest -v
-```
+
 
 See [test_report.md](test_report.md) for the full evaluation matrix, similarity threshold calibration analysis, and observed test results.
 
